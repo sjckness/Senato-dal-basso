@@ -1,0 +1,28 @@
+SITO MANIFESTO — HTML + CSS + PHP, senza database e senza JavaScript
+
+DOVE SI MODIFICANO I TESTI
+  inc/dati.php        nome del sito, testo del manifesto, i 6 punti
+  inc/comunicati.php  i comunicati del blog (copia un blocco per aggiungerne uno)
+
+PAGINE
+  index.php                     home: manifesto, 6 punti, ultimi comunicati
+  punto.php?n=1 ... n=6         approfondimenti
+  comunicati.php                archivio comunicati (filtro ?cat=Evento)
+  comunicato.php?id=<slug>      singolo comunicato
+
+FOTO (facoltative) — mettile in assets/img/
+  hero.jpg              foto grande in cima alla home
+  banda.jpg             foto dietro la fascia "Partecipa"
+  punto-1.jpg ... 6     foto delle card dei 6 punti
+  <slug>.jpg            foto di un comunicato (es. primo-incontro-pubblico.jpg)
+  Se manca una foto compare uno sfondo blu grafico.
+
+LOGO
+  assets/logo.svg  (sostituiscilo con il vostro, quadrato)
+
+PROVARLO IN LOCALE
+  php -S localhost:8000      poi apri http://localhost:8000
+
+PUBBLICARLO
+  Carica la cartella su un qualsiasi hosting con PHP 8 (Altervista, Aruba, Netsons...).
+  Colori in assets/style.css, in cima (:root).

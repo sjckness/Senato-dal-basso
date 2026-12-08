@@ -1,0 +1,7 @@
+/* Stile nell'editor a blocchi */
+@font-face{font-family:Poppins;font-weight:600;src:url(fonts/poppins-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Poppins;font-weight:700;src:url(fonts/poppins-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Roboto;font-weight:400;src:url(fonts/roboto-latin-400-normal.woff2) format("woff2")}
+body{font:17px/1.7 Roboto,sans-serif;color:#222}
+h1,h2,h3,.editor-post-title__input{font-family:Poppins,sans-serif;color:#00284B}
+blockquote{border-left:5px solid #EF7B02;background:#F2F4F6;padding:22px 28px;font:600 22px/1.4 Poppins,sans-serif;color:#00284B}

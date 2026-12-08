@@ -1,0 +1,35 @@
+TEMA WORDPRESS "SENATO DAL BASSO"
+
+INSTALLAZIONE
+1. Pannello WordPress → Aspetto → Temi → Aggiungi nuovo → Carica tema
+2. Scegli senato-dal-basso.zip → Installa → Attiva
+   Alla prima attivazione il tema crea da solo (se non esistono già):
+   - la pagina "manifesto", impostata come home
+   - la pagina "I sei punti" con 6 sottopagine
+   - la pagina "Comunicati", impostata come pagina degli articoli
+   - 3 comunicati di esempio con le categorie Comunicato, Evento, Approfondimento
+   e imposta i link puliti (/nome-pagina/).
+
+DOVE SI MODIFICA COSA
+- Titolo grande in home  → titolo della pagina "manifesto"
+- Frase sotto il titolo  → campo "Riassunto" della pagina (colonna destra dell'editor)
+- Testo del manifesto    → contenuto della pagina "manifesto" (una Citazione diventa il riquadro in evidenza)
+- I 6 punti              → Pagine → sottopagine di "I sei punti"
+                           ordine: campo "Ordine" (Attributi pagina)
+                           sintesi della card: "Riassunto"
+                           foto: "Immagine in evidenza"
+                           le proposte: un Elenco numerato nel testo
+- Comunicati             → Articoli. Categoria = etichetta. Riassunto = sottotitolo. Immagine in evidenza = foto.
+- Nome e sottotitolo     → Impostazioni → Generali (Titolo del sito, Motto)
+- Logo                   → Aspetto → Personalizza → Identità del sito
+- Foto in alto, email, testi del pulsante e della fascia "Partecipa"
+                         → Aspetto → Personalizza → Senato dal basso
+- Menu                   → creato in automatico. Se vuoi un menu tuo: Aspetto → Menu, posizione "Menu principale".
+
+ESPORTARE / SPOSTARE IL SITO
+- Solo i contenuti: Strumenti → Esporta (file .xml), poi Strumenti → Importa sul nuovo sito.
+- Sito intero (contenuti + foto + impostazioni): plugin come "All-in-One WP Migration" o "Duplicator".
+
+NOTE
+- Nessun JavaScript, font in locale (niente Google Fonts), nessun plugin richiesto.
+- Commenti disattivati di default.
