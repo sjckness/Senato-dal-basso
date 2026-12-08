@@ -50,6 +50,7 @@ add_action('customize_register', function ($c) {
         'sdb_band_t'   => ['Fascia finale: titolo', 'Partecipa', 'text'],
         'sdb_band_p'   => ['Fascia finale: testo', 'Condividi il manifesto, sottoscrivilo o proponi modifiche. Scrivici per organizzare un incontro.', 'textarea'],
         'sdb_ticker'   => ['Mostra l’ultimo comunicato nella barra verde', '1', 'checkbox'],
+        'sdb_form'     => ['Mostra il modulo di contatto nella fascia finale della home', '1', 'checkbox'],
     ];
     foreach ($campi as $id => [$label, $def, $type]) {
         $c->add_setting($id, ['default' => $def, 'sanitize_callback' => $type === 'email' ? 'sanitize_email' : ($type === 'checkbox' ? 'absint' : 'sanitize_textarea_field')]);
@@ -150,6 +151,25 @@ function sdb_pagination() {
 /* Estratto più corto */
 add_filter('excerpt_length', fn() => 28);
 add_filter('excerpt_more', fn() => '…');
+
+/* Testata grande delle pagine interne */
+function sdb_page_hero($args) {
+    $a = array_merge(['kicker' => '', 'titolo' => '', 'lead' => '', 'img' => ''], $args);
+    $img = $a['img'];
+    ob_start(); ?>
+    <section class="phero<?php echo $img ? '' : ' phero--ph'; ?>"<?php if ($img) echo ' style="background-image:url(' . esc_url($img) . ')"'; ?>>
+      <div class="wrap phero__in">
+        <?php echo str_replace('class="wrap"', 'class="phero__crumbs"', sdb_crumbs()); ?>
+        <?php if ($a['kicker']): ?><span class="hero__kicker"><?php echo esc_html($a['kicker']); ?></span><?php endif; ?>
+        <h1 class="phero__title"><?php echo esc_html($a['titolo']); ?></h1>
+        <?php if ($a['lead']): ?><p class="phero__lead"><?php echo esc_html($a['lead']); ?></p><?php endif; ?>
+      </div>
+    </section>
+    <?php return ob_get_clean();
+}
+
+/* Modulo di contatto */
+require get_template_directory() . '/inc/modulo.php';
 
 /* Contenuti di esempio alla prima attivazione */
 require get_template_directory() . '/inc/demo.php';

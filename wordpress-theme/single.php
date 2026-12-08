@@ -2,20 +2,15 @@
 /* Singolo comunicato */
 get_header();
 the_post();
-echo sdb_crumbs();
+echo sdb_page_hero([
+    'kicker' => sdb_cat() . ' · ' . sdb_data(),
+    'titolo' => get_the_title(),
+    'lead'   => has_excerpt() ? get_the_excerpt() : '',
+    'img'    => has_post_thumbnail() ? get_the_post_thumbnail_url(null, 'full') : '',
+]);
 $url = rawurlencode(get_permalink());
 $t   = rawurlencode(get_the_title());
 ?>
-
-<section class="section section--page">
-  <div class="wrap">
-    <span class="kicker kicker--lg"><?php echo esc_html(sdb_cat()); ?> · <time datetime="<?php echo esc_attr(get_the_date('c')); ?>"><?php echo esc_html(sdb_data()); ?></time></span>
-    <h1 class="title title--page"><?php the_title(); ?></h1>
-    <?php if (has_excerpt()): ?><p class="lead lead--page"><?php echo esc_html(get_the_excerpt()); ?></p><?php endif; ?>
-  </div>
-</section>
-
-<?php if (has_post_thumbnail()): ?><div class="wrap"><?php the_post_thumbnail('full', ['class' => 'page-img', 'alt' => '']); ?></div><?php endif; ?>
 
 <section class="section section--tight">
   <div class="wrap layout">

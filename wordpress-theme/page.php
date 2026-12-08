@@ -9,16 +9,13 @@ $ids    = wp_list_pluck($punti, 'ID');
 $isPunto = sdb_is_punto();
 $idx    = $isPunto ? array_search(get_the_ID(), $ids, true) : false;
 
-echo sdb_crumbs();
+echo sdb_page_hero([
+    'kicker' => $isPunto ? 'Punto ' . ($idx + 1) . ' di ' . count($punti) : '',
+    'titolo' => get_the_title(),
+    'lead'   => has_excerpt() ? get_the_excerpt() : '',
+    'img'    => has_post_thumbnail() ? get_the_post_thumbnail_url(null, 'full') : '',
+]);
 ?>
-
-<section class="section section--page">
-  <div class="wrap">
-    <?php if ($isPunto): ?><span class="kicker kicker--lg">Punto <?php echo $idx + 1; ?> di <?php echo count($punti); ?></span><?php endif; ?>
-    <h1 class="title title--page"><?php the_title(); ?></h1>
-    <?php if (has_excerpt()): ?><p class="lead lead--page"><?php echo esc_html(get_the_excerpt()); ?></p><?php endif; ?>
-  </div>
-</section>
 
 <?php if (get_the_ID() === $pid): /* pagina "I sei punti" */ ?>
   <section class="section section--tight">
@@ -38,8 +35,6 @@ echo sdb_crumbs();
   </section>
 
 <?php else: ?>
-  <?php if (has_post_thumbnail()): ?><div class="wrap"><?php the_post_thumbnail('full', ['class' => 'page-img', 'alt' => '']); ?></div><?php endif; ?>
-
   <section class="section section--tight">
     <div class="wrap<?php echo $isPunto ? ' layout' : ''; ?>">
       <article class="prose">

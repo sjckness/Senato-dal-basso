@@ -26,6 +26,17 @@ DOVE SI MODIFICA COSA
                          → Aspetto → Personalizza → Senato dal basso
 - Menu                   → creato in automatico. Se vuoi un menu tuo: Aspetto → Menu, posizione "Menu principale".
 
+MODULO DI CONTATTO / ADESIONE
+- Compare nella fascia "Partecipa" in fondo alla home (si spegne da Personalizza → Senato dal basso).
+- Si può mettere in qualsiasi pagina con lo shortcode:  [sdb_modulo]
+- Campi: nome, email, corso/ruolo (facoltativo), messaggio, "Aderisco al manifesto", consenso privacy.
+- Arriva all'email impostata in Personalizza → Senato dal basso → "Email di contatto".
+  Basta premere "Rispondi" per scrivere direttamente a chi ha compilato il modulo.
+- Ogni messaggio viene salvato anche nel pannello, menu "Messaggi" (le adesioni sono segnate).
+- Anti-spam senza captcha: campo nascosto, tempo minimo di compilazione, max 5 invii/ora per persona.
+- IMPORTANTE: perché le email arrivino davvero (e non nello spam) installa il plugin gratuito
+  "WP Mail SMTP" e collegalo a una casella vera (es. una mail dedicata al collettivo).
+
 ESPORTARE / SPOSTARE IL SITO
 - Solo i contenuti: Strumenti → Esporta (file .xml), poi Strumenti → Importa sul nuovo sito.
 - Sito intero (contenuti + foto + impostazioni): plugin come "All-in-One WP Migration" o "Duplicator".

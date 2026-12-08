@@ -1,18 +1,15 @@
 <?php
 /* Archivio comunicati (pagina articoli) — usato anche per le categorie */
 if (!did_action('get_header')) get_header();
-echo sdb_crumbs();
-
 $titolo = is_category() ? single_cat_title('', false) : (is_search() ? 'Risultati per “' . get_search_query() . '”' : 'Comunicati');
 $desc   = is_category() ? category_description() : 'Prese di posizione, eventi e aggiornamenti sul manifesto.';
 $cats   = get_categories(['hide_empty' => true]);
 $curCat = is_category() ? get_queried_object_id() : 0;
+echo sdb_page_hero(['kicker' => is_category() ? 'Comunicati' : '', 'titolo' => $titolo, 'lead' => $desc ? wp_strip_all_tags($desc) : '']);
 ?>
 
 <section class="section section--page">
   <div class="wrap">
-    <h1 class="title title--page"><?php echo esc_html($titolo); ?></h1>
-    <?php if ($desc): ?><p class="lead lead--page"><?php echo wp_kses_post(wp_strip_all_tags($desc)); ?></p><?php endif; ?>
 
     <?php if (count($cats) > 1): ?>
       <div class="filters" aria-label="Filtra per categoria">

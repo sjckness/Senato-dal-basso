@@ -95,17 +95,21 @@ $ultimo = sdb_opt('sdb_ticker', '1') ? get_posts(['numberposts' => 1]) : [];
 
 <?php $band = sdb_opt('sdb_band'); $mail = sdb_email(); ?>
 <section class="band<?php echo $band ? '' : ' band--ph'; ?>" id="aderisci"<?php if ($band) echo ' style="background-image:url(' . esc_url($band) . ')"'; ?>>
-  <div class="wrap band__in">
+  <div class="wrap band__in<?php echo sdb_opt('sdb_form', '1') ? ' band__in--form' : ''; ?>">
     <div>
       <h2 class="title title--w"><?php echo esc_html(sdb_opt('sdb_band_t', 'Partecipa')); ?></h2>
       <p><?php echo esc_html(sdb_opt('sdb_band_p', 'Condividi il manifesto, sottoscrivilo o proponi modifiche. Scrivici per organizzare un incontro.')); ?></p>
     </div>
+    <?php if (sdb_opt('sdb_form', '1')): ?>
+      <?php echo sdb_modulo_html('band'); ?>
+    <?php else: ?>
     <div class="band__btns">
       <?php if ($mail): ?><a href="mailto:<?php echo esc_attr($mail); ?>?subject=Adesione%20al%20manifesto">Aderisci<?php echo sdb_chev('n'); ?></a><?php endif; ?>
       <a href="#manifesto">Leggi il manifesto<?php echo sdb_chev('n'); ?></a>
       <a href="<?php echo esc_url(sdb_comunicati_url()); ?>">Comunicati<?php echo sdb_chev('n'); ?></a>
       <?php if ($mail): ?><a href="mailto:<?php echo esc_attr($mail); ?>">Contatti<?php echo sdb_chev('n'); ?></a><?php endif; ?>
     </div>
+    <?php endif; ?>
   </div>
 </section>
 
